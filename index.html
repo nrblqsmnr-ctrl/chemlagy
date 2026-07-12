@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1678d4">
+  <title>ChemRail Odyssey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="loadingScreen" class="screen loading-screen" aria-label="Loading ChemRail Odyssey">
+      <div class="logo-lockup">
+        <span class="logo-molecule">⚛</span>
+        <h1>ChemRail <em>Odyssey</em></h1>
+        <p>Every Journey Starts With a Reaction</p>
+      </div>
+      <div class="loading-train" aria-hidden="true"><span>🚂</span><i></i><i></i><i></i></div>
+      <div class="loading-track"><span id="loadingBar"></span></div>
+      <p class="loading-copy">Fueling the reaction engine…</p>
+    </section>
+
+    <section id="mainMenu" class="screen menu-screen hidden" aria-labelledby="menuTitle">
+      <div class="menu-scenery" aria-hidden="true"><span class="cloud c1"></span><span class="cloud c2"></span><span class="molecule m1">✦</span><span class="molecule m2">⚛</span><div class="menu-hills"></div></div>
+      <div class="menu-card">
+        <div class="logo-lockup small"><span class="logo-molecule">⚛</span><h1 id="menuTitle">ChemRail <em>Odyssey</em></h1><p>Every Journey Starts With a Reaction</p></div>
+        <div class="menu-actions">
+          <button id="startButton" class="button primary">Start New Journey <span>➜</span></button>
+          <button id="continueButton" class="button" disabled>Continue Journey</button>
+          <button id="worldSelectButton" class="button">World Select</button>
+          <button id="howToPlayButton" class="button">How to Play</button>
+          <button id="creditsButton" class="button">Credits</button>
+          <button id="menuMuteButton" class="button icon-button" aria-label="Turn sound on or off">🔊 Sound On</button>
+          <button id="resetButton" class="text-button">Reset Progress</button>
+        </div>
+        <p class="menu-tip">Aiden Flux is ready at Platform 1.</p>
+      </div>
+    </section>
+
+    <section id="howScreen" class="screen info-screen hidden" aria-labelledby="howTitle">
+      <div class="info-card">
+        <button class="close-button" data-return-menu aria-label="Return to main menu">×</button>
+        <h2 id="howTitle">How to Play</h2>
+        <p class="lead">Guide railway engineer <strong>Aiden Flux</strong> across five damaged Chemistry Railway stations.</p>
+        <div class="instruction-grid">
+          <article><span>⌨</span><h3>Move & Jump</h3><p><b>A / D</b> or <b>← / →</b> moves. <b>W, ↑, Space</b> jumps.</p></article>
+          <article><span>✦</span><h3>Collect</h3><p>Gather all five chemistry materials for a bonus and access to each gate.</p></article>
+          <article><span>♥</span><h3>Hearts</h3><p>You have five hearts. Checkpoints keep your collection progress safe.</p></article>
+          <article><span>⚗</span><h3>Repair Gates</h3><p>Answer at least three of five questions correctly to repair the railway.</p></article>
+          <article><span>★</span><h3>Score</h3><p>Collectibles earn 20 points, correct answers 100, and world repairs 300.</p></article>
+          <article><span>⏸</span><h3>Pause & Sound</h3><p>Press <b>P</b> to pause and <b>M</b> to mute. Touch controls appear on mobile.</p></article>
+        </div>
+        <button class="button primary" data-return-menu>Ready to travel</button>
+      </div>
+    </section>
+
+    <section id="worldSelectScreen" class="screen info-screen hidden" aria-labelledby="worldSelectTitle">
+      <div class="info-card world-card">
+        <button class="close-button" data-return-menu aria-label="Return to main menu">×</button>
+        <h2 id="worldSelectTitle">Choose a Railway Route</h2>
+        <p>Complete a station to unlock the next route.</p>
+        <div id="worldButtons" class="world-buttons" aria-label="World selection"></div>
+      </div>
+    </section>
+
+    <section id="creditsScreen" class="screen info-screen hidden" aria-labelledby="creditsTitle">
+      <div class="info-card credits-card">
+        <button class="close-button" data-return-menu aria-label="Return to main menu">×</button>
+        <span class="credit-atom">⚛</span><h2 id="creditsTitle">ChemRail Odyssey</h2>
+        <p>A colourful chemistry adventure built for curious Matriculation students.</p>
+        <p>Original game design, Canvas artwork, CSS scenery and Web Audio sound effects.</p>
+        <p class="tagline">Every Journey Starts With a Reaction</p>
+        <button class="button primary" data-return-menu>Back to Main Menu</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden" aria-label="ChemRail game">
+      <header class="hud">
+        <div class="hud-group hearts-wrap"><span class="hud-label">HEARTS</span><span id="heartDisplay" class="hearts" aria-label="Five hearts"></span></div>
+        <div class="hud-group"><span class="hud-label">SCORE</span><strong id="scoreDisplay">0</strong></div>
+        <div class="hud-group collection-wrap"><span class="hud-label">MATERIALS</span><strong id="collectibleDisplay">0 / 5</strong></div>
+        <div id="worldDisplay" class="world-display">Matter Meadow</div>
+        <div class="hud-buttons"><button id="pauseButton" class="hud-button" aria-label="Pause game">⏸</button><button id="muteButton" class="hud-button" aria-label="Mute sound">🔊</button></div>
+      </header>
+      <div id="canvasFrame" class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Aiden Flux travelling across the Chemistry Railway"></canvas>
+        <p id="canvasHint" class="canvas-hint">Collect every material, then enter the glowing chemistry gate.</p>
+      </div>
+      <div id="touchControls" class="touch-controls" aria-label="Touch game controls">
+        <button id="touchLeft" aria-label="Move left">◀</button><button id="touchRight" aria-label="Move right">▶</button><button id="touchJump" class="touch-jump" aria-label="Jump">JUMP</button>
+      </div>
+    </section>
+
+    <section id="questionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="questionTitle">
+      <div class="modal-card question-card">
+        <div class="question-top"><span id="questionProgress">Question 1 of 5</span><span id="questionWorld">Matter Meadow Gate</span></div>
+        <h2 id="questionTitle">Chemistry Gate</h2>
+        <p id="questionText" class="question-text"></p>
+        <div id="answerOptions" class="answer-options"></div>
+        <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
+        <button id="nextQuestionButton" class="button primary hidden">Next Question <span>➜</span></button>
+      </div>
+    </section>
+
+    <section id="pauseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="modal-card compact-card">
+        <span class="pause-icon">⏸</span><h2 id="pauseTitle">Journey Paused</h2><p>The railway is waiting for its engineer.</p>
+        <button id="resumeButton" class="button primary">Resume Journey</button>
+        <button id="restartWorldButton" class="button">Restart Current World</button>
+        <button id="pauseMuteButton" class="button">🔊 Sound On</button>
+        <button id="returnMenuButton" class="text-button">Return to Main Menu</button>
+      </div>
+    </section>
+
+    <section id="completionScreen" class="screen completion-screen hidden" aria-labelledby="completionTitle">
+      <div class="completion-card">
+        <span class="repair-badge">✓</span><h2 id="completionTitle">Railway Repaired!</h2><p id="completionText">Matter Station is back on track.</p>
+        <div class="repair-scene" aria-label="A repaired train track with a moving train"><div class="repair-sun"></div><div class="repair-hills"></div><div class="repair-track"></div><div class="repair-train">🚂<span>▪</span><span>▪</span><i></i><i></i></div></div>
+        <div class="result-row"><div><span>World score</span><strong id="worldScoreDisplay">0</strong></div><div><span>Correct answers</span><strong id="correctDisplay">0 / 5</strong></div></div>
+        <button id="completionContinueButton" class="button primary">Continue <span>➜</span></button>
+      </div>
+    </section>
+
+    <section id="gameOverScreen" class="screen info-screen hidden" aria-labelledby="gameOverTitle">
+      <div class="info-card compact-card"><span class="gameover-icon">⚠</span><h2 id="gameOverTitle">Signal Lost</h2><p>Aiden needs a fresh start at this station. Your unlocked routes are safe.</p><button id="gameOverRestartButton" class="button primary">Restart Current World</button><button class="text-button" data-return-menu>Return to Main Menu</button></div>
+    </section>
+
+    <section id="victoryScreen" class="screen victory-screen hidden" aria-labelledby="victoryTitle">
+      <div class="victory-sunrise" aria-hidden="true"><span class="sun"></span><span class="victory-train">🚂</span><span class="float-atom a1">⚛</span><span class="float-atom a2">✦</span><span class="float-atom a3">⚗</span></div>
+      <div class="victory-card"><span class="victory-star">★</span><h2 id="victoryTitle">MISSION COMPLETE</h2><p>You restored the Chemistry Railway Network!</p><p class="tagline">Every Journey Starts With a Reaction</p><div class="final-stats"><div><strong id="finalScore">0</strong><span>Final score</span></div><div><strong id="finalWorlds">5</strong><span>Worlds completed</span></div><div><strong id="finalCorrect">0</strong><span>Correct answers</span></div><div><strong id="finalCollected">0</strong><span>Materials collected</span></div></div><button id="playAgainButton" class="button primary">Play Again</button><button id="victoryWorldSelectButton" class="button">World Select</button><button class="text-button" data-return-menu>Main Menu</button></div>
+    </section>
+
+    <section id="errorScreen" class="screen info-screen hidden" role="alert"><div class="info-card compact-card"><span class="gameover-icon">!</span><h2>Game data unavailable</h2><p id="errorText">ChemRail could not load its chemistry questions. Please refresh the page.</p></div></section>
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <script src="questions.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

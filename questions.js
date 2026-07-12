@@ -1,0 +1,37 @@
+window.CHEMRAIL_QUESTIONS = {
+  world1: [
+    { question: "Matter is anything that:", options: ["Has mass and occupies space", "Has colour only", "Can only be seen", "Is always solid"], answer: "Has mass and occupies space", explanation: "Matter is anything that has mass and occupies space." },
+    { question: "What is the smallest particle of an element that retains the chemical properties of that element?", options: ["Atom", "Compound", "Mixture", "Cell"], answer: "Atom", explanation: "An atom is the smallest particle of an element that still retains its chemical properties." },
+    { question: "Which of the following is an element?", options: ["Oxygen", "Water", "Sodium chloride", "Carbon dioxide"], answer: "Oxygen", explanation: "Oxygen contains only one type of atom, so it is an element." },
+    { question: "Which substance is a compound?", options: ["H₂O", "O₂", "N₂", "Fe"], answer: "H₂O", explanation: "Water is a compound because hydrogen and oxygen atoms are chemically bonded together." },
+    { question: "Which statement correctly describes a molecule?", options: ["Two or more atoms chemically bonded together", "Two substances physically mixed together", "A particle with no atoms", "A substance that must be a metal"], answer: "Two or more atoms chemically bonded together", explanation: "A molecule consists of two or more atoms joined by chemical bonds." }
+  ],
+  world2: [
+    { question: "Balance the equation: H₂ + O₂ → H₂O", options: ["2H₂ + O₂ → 2H₂O", "H₂ + O₂ → 2H₂O", "H₂ + 2O₂ → H₂O", "2H₂ + 2O₂ → H₂O"], answer: "2H₂ + O₂ → 2H₂O", explanation: "The balanced equation contains four hydrogen atoms and two oxygen atoms on both sides." },
+    { question: "Balance the equation: N₂ + H₂ → NH₃", options: ["N₂ + 3H₂ → 2NH₃", "N₂ + H₂ → 2NH₃", "2N₂ + H₂ → NH₃", "N₂ + 2H₂ → NH₃"], answer: "N₂ + 3H₂ → 2NH₃", explanation: "The balanced equation has two nitrogen atoms and six hydrogen atoms on both sides." },
+    { question: "Balance the equation: Mg + O₂ → MgO", options: ["2Mg + O₂ → 2MgO", "Mg + O₂ → MgO", "Mg + 2O₂ → 2MgO", "2Mg + 2O₂ → MgO"], answer: "2Mg + O₂ → 2MgO", explanation: "Two magnesium atoms react with one oxygen molecule to form two units of magnesium oxide." },
+    { question: "Balance the equation: Fe + O₂ → Fe₂O₃", options: ["4Fe + 3O₂ → 2Fe₂O₃", "2Fe + O₂ → Fe₂O₃", "Fe + 3O₂ → 2Fe₂O₃", "3Fe + 2O₂ → Fe₂O₃"], answer: "4Fe + 3O₂ → 2Fe₂O₃", explanation: "The balanced equation contains four iron atoms and six oxygen atoms on each side." },
+    { question: "Why must a chemical equation be balanced?", options: ["Atoms are conserved during a chemical reaction", "Products must always have a greater mass", "Reactants must disappear completely", "Every coefficient must be the same"], answer: "Atoms are conserved during a chemical reaction", explanation: "Atoms are not created or destroyed during a chemical reaction." }
+  ],
+  world3: [
+    { question: "What is the value of the Avogadro constant?", options: ["6.02 × 10²³ mol⁻¹", "6.02 × 10²² mol⁻¹", "3.01 × 10²³ mol⁻¹", "1.00 × 10²³ mol⁻¹"], answer: "6.02 × 10²³ mol⁻¹", explanation: "One mole contains approximately 6.02 × 10²³ particles." },
+    { question: "What is the SI unit for the amount of substance?", options: ["Mole", "Gram", "Kilogram", "Litre"], answer: "Mole", explanation: "The mole is the SI unit used to measure the amount of substance." },
+    { question: "What is the molar mass of H₂O? Use H = 1 and O = 16.", options: ["18 g mol⁻¹", "16 g mol⁻¹", "17 g mol⁻¹", "20 g mol⁻¹"], answer: "18 g mol⁻¹", explanation: "The molar mass is 2(1) + 16 = 18 g mol⁻¹." },
+    { question: "How many molecules are present in 2 mol of H₂O?", options: ["1.204 × 10²⁴ molecules", "6.02 × 10²³ molecules", "3.01 × 10²³ molecules", "2.00 × 10²³ molecules"], answer: "1.204 × 10²⁴ molecules", explanation: "Number of molecules = 2 × 6.02 × 10²³ = 1.204 × 10²⁴." },
+    { question: "Which formula is used to calculate the number of moles from mass?", options: ["Number of moles = Mass ÷ Molar mass", "Number of moles = Mass × Molar mass", "Number of moles = Molar mass ÷ Mass", "Number of moles = Mass + Molar mass"], answer: "Number of moles = Mass ÷ Molar mass", explanation: "The number of moles is calculated by dividing the mass by the molar mass." }
+  ],
+  world4: [
+    { question: "For 2H₂ + O₂ → 2H₂O, what is the mole ratio of H₂ to H₂O?", options: ["1 : 1", "2 : 1", "1 : 2", "2 : 3"], answer: "1 : 1", explanation: "The coefficients of H₂ and H₂O are both 2, which simplifies to 1 : 1." },
+    { question: "For 2H₂ + O₂ → 2H₂O, what is the mole ratio of O₂ to H₂O?", options: ["1 : 2", "2 : 1", "1 : 1", "2 : 3"], answer: "1 : 2", explanation: "One mole of oxygen produces two moles of water." },
+    { question: "How many moles of H₂O are produced from 5 mol of O₂ when H₂ is in excess?", options: ["10 mol", "5 mol", "2.5 mol", "15 mol"], answer: "10 mol", explanation: "The ratio of O₂ to H₂O is 1 : 2, so 5 mol of O₂ produces 10 mol of H₂O." },
+    { question: "Calculate the number of moles in 36 g of H₂O. Molar mass of H₂O = 18 g mol⁻¹.", options: ["2 mol", "1 mol", "18 mol", "0.5 mol"], answer: "2 mol", explanation: "Number of moles = 36 ÷ 18 = 2 mol." },
+    { question: "What information do coefficients in a balanced chemical equation represent?", options: ["Mole ratios between substances", "Atomic masses of substances", "Colours of substances", "Temperatures of reactions"], answer: "Mole ratios between substances", explanation: "The coefficients show the relative number of moles of reactants and products." }
+  ],
+  world5: [
+    { question: "What is an empirical formula?", options: ["The simplest whole-number ratio of atoms", "The actual number of atoms in a molecule", "The structural arrangement of atoms", "The total mass of a compound"], answer: "The simplest whole-number ratio of atoms", explanation: "An empirical formula gives the simplest whole-number ratio of atoms in a compound." },
+    { question: "What does a molecular formula represent?", options: ["The actual number of each type of atom in a molecule", "The simplest ratio of atoms only", "The number of moles in a reaction", "The charge of every atom"], answer: "The actual number of each type of atom in a molecule", explanation: "A molecular formula shows the true number of each type of atom in one molecule." },
+    { question: "What is a limiting reactant?", options: ["The reactant that is completely used up first", "The reactant with the largest mass", "The product formed first", "The reactant with the highest molar mass"], answer: "The reactant that is completely used up first", explanation: "The limiting reactant is consumed first and limits the amount of product formed." },
+    { question: "Which statement best describes stoichiometry?", options: ["The quantitative relationship between reactants and products", "The study of atomic colours", "The arrangement of electrons only", "The classification of laboratory equipment"], answer: "The quantitative relationship between reactants and products", explanation: "Stoichiometry uses balanced equations to calculate quantities of reactants and products." },
+    { question: "Balance the combustion equation: C₃H₈ + O₂ → CO₂ + H₂O", options: ["C₃H₈ + 5O₂ → 3CO₂ + 4H₂O", "C₃H₈ + 3O₂ → 3CO₂ + 4H₂O", "2C₃H₈ + O₂ → 3CO₂ + 4H₂O", "C₃H₈ + 4O₂ → 2CO₂ + 3H₂O"], answer: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O", explanation: "The balanced equation contains three carbon atoms, eight hydrogen atoms, and ten oxygen atoms on both sides." }
+  ]
+};
